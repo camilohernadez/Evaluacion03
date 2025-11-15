@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ejercicio 2</title>
+    <link rel="stylesheet" type="text/css" href="/static/css/estiloejercicio2.css">
+
+</head>
+<body>
+    <div class="container">
+            <form action="/ejercicio2" method="POST">
+            <label for="Nombre1">Nombre 1:</label>
+            <input type="text" id="Nombre1" name="Nombre1" required>
+            <br>
+            <label for="Nombre2">Nombre 2:</label>
+            <input type="text" id="Nombre2" name="Nombre2" required>
+            <br>
+            <label for="Nombre3">Nombre 3:</label>
+            <input type="text" id="Nombre3" name="Nombre3" required>
+            <br>
+            <button type="submit">Enviar</button>
+        </form>
+        {% if nombre is defined %}
+            <p>El nombre con mayor cantidad de caracteres es : {{ nombre }}</p>
+            <p>El nombre tiene : {{ caracteres }} caracteres</p>
+        {% endif %}
+    </div>
+</body>
+</html>

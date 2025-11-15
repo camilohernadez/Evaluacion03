@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CalculoPromedios</title>
+    <link rel="stylesheet" type="text/css" href="/static/css/estiloejercicio1.css">
+
+</head>
+<body>
+    <div class="container">
+        <h1>Formulario de notas</h1>
+        <form action="/ejercicio1" method="POST">
+            <label for="Nota1">Nota 1:</label>
+            <input type="number" id="Nota1" name="Nota1" step="0.01" required>
+        <br>
+            <label for="Nota2">Nota 2:</label>
+            <input type="number" id="Nota2" name="Nota2" step="0.01" required>
+        <br>
+            <label for="Nota3">Nota 3:</label>
+            <input type="number" id="Nota3" name="Nota3" step="0.01" required>
+        <br>
+            <label for="Asis">Asistencia(%):</label>
+            <input type="number" id="Asis" name="Asistencia" min="0" max="100" required>
+        <br>
+        <button type="submit">Enviar</button>
+    </form>
+        {% if prom is defined %}
+            <p>Promedio: {{ prom }} - Asistencia: {{ Asis }}%</p>
+
+            {% if prom >= 40 and Asis >= 75 %}
+                <p> APROBADO</p>
+            {% else %}
+                <p> REPROBADO</p>
+                {% if prom < 40 %}
+                    <p> Promedio insuficiente </p>
+                {% endif %}
+                {% if Asis < 75 %}
+                    <p> Asistencia insuficiente </p>
+                {% endif %}
+            {% endif %}
+        {% endif %}
+    </div>
+</body>
+</html>
